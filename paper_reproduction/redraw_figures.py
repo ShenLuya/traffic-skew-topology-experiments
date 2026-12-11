@@ -123,7 +123,7 @@ foot(fig,'LDF uses five-seed means; no confidence interval for this ratio is cla
 fig.tight_layout();save(fig,'main_ldf');save_csv('recomputed_ldf.csv',ldfs)
 
 pilot=read('position_raw_runs.csv')
-assert len(pilot)==54
+assert len(pilot)==90
 ps=[]
 fig,axs=plt.subplots(1,3,figsize=(8.5,3.6),sharey=True)
 for ax,top in zip(axs,TOPS):
@@ -131,16 +131,16 @@ for ax,top in zip(axs,TOPS):
         ys=[];cis=[]
         for rate in [.06,.075,.08]:
             if node==0:
-                rs=[r for r in raw if r['topology']==top and r['traffic']=='hotspotmix' and float(r['injection_rate'])==rate and int(r['seed']) in [101,202,303]]
+                rs=[r for r in raw if r['topology']==top and r['traffic']=='hotspotmix' and float(r['injection_rate'])==rate]
                 vals=[float(r['latency']) for r in rs if completed(r)]
             else:
                 rs=[r for r in pilot if r['topology']==top and int(r['hotspot_node'])==node and float(r['injection_rate'])==rate]
                 vals=[float(r['latency_cycles']) for r in rs if completed(r)]
-            assert len(rs)==3
-            mean,ci=stats(vals) if len(vals)==3 else (np.nan,np.nan)
+            assert len(rs)==5
+            mean,ci=stats(vals) if len(vals)==5 else (np.nan,np.nan)
             ys.append(mean);cis.append(ci)
-            ps.append(dict(topology=top,hotspot_node=node,injection_rate=rate,n_completed=len(vals),n_attempted=3,mean_latency=mean if np.isfinite(mean) else '',ci95_latency=ci if np.isfinite(ci) else ''))
-            if len(vals)<3:
+            ps.append(dict(topology=top,hotspot_node=node,injection_rate=rate,n_completed=len(vals),n_attempted=5,mean_latency=mean if np.isfinite(mean) else '',ci95_latency=ci if np.isfinite(ci) else ''))
+            if len(vals)<5:
                 offset={0:-.0007,3:0,27:.0007}[node]
                 ax.plot(rate+offset,225,marker='x',color=color,ms=7,mew=1.5)
         ax.errorbar([.06,.075,.08],ys,yerr=cis,label=f'Node {node}',color=color,marker=marker,ms=4,capsize=3,lw=1.1)
@@ -150,7 +150,7 @@ for ax,top in zip(axs,TOPS):
     ax.text(.5,.94,'Exit status',transform=ax.transAxes,ha='center',fontsize=8,color='#666666')
 axs[0].set_ylabel('Mean packet latency (cycles)')
 axs[0].legend(frameon=False,fontsize=8,loc='upper left')
-foot(fig,'Exploratory pilot, three matched seeds. Bars: 95% t intervals. Crosses at the plot top denote threshold exits, not latency values.')
+foot(fig,'Matched location study, five seeds. Bars: 95% t intervals. Crosses at the plot top denote threshold exits, not latency values.')
 fig.tight_layout();save(fig,'position_pilot');save_csv('recomputed_position_summary.csv',ps)
 
 print(json.dumps({'main_runs':len(raw),'main_completed':sum(completed(r) for r in raw),'pilot_new_runs':len(pilot),'pilot_completed':sum(completed(r) for r in pilot),'bound':BOUND,'figures':4,'output_directory':str(OUT)},indent=2))

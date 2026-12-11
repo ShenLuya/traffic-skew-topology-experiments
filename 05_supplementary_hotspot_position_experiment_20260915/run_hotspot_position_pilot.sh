@@ -17,7 +17,7 @@ fi
 topologies=(mesh torus fattree)
 positions=(3 27)
 rates=(0.06 0.075 0.08)
-seeds=(101 202 303)
+seeds=(101 202 303 404 505)
 
 if [[ "$mode" == "smoke" ]]; then
   positions=(3)

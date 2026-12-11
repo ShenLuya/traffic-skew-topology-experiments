@@ -27,8 +27,8 @@ the packages in the root `requirements.txt`.
 `mesh_torus_raw_runs.csv` contributes 140 attempts. The paper selects 70
 Fat-Tree attempts at the seven matched offered rates from
 `fattree64_raw_runs.csv`; its additional ten rate-0.01 attempts remain archived
-but are not used. `position_raw_runs.csv` contains the 54 new node-3/node-27
-pilot attempts. The node-0 pilot baseline is selected from the first data file
-using the matched seeds 101, 202, and 303.
+but are not used. `position_raw_runs.csv` contains the 90 new node-3/node-27
+position-study attempts. The node-0 baseline is selected from the main data
+files using the same five seeds: 101, 202, 303, 404, and 505.
 
 No Dragonfly or gem5 data enter this package.

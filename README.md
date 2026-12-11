@@ -45,16 +45,17 @@ The matched main experiment contains 210 attempted runs:
 - Seeds: 101, 202, 303, 404, and 505
 - Routing: `dor` (Mesh), `min_adapt` (Torus), and `nca` (Fat-Tree)
 
-The exploratory hotspot-position pilot contains 54 additional runs:
+The matched hotspot-position study contains 90 additional runs:
 
 ```text
-3 topologies x 2 new hotspot nodes x 3 rates x 3 seeds = 54 runs
+3 topologies x 2 new hotspot nodes x 3 rates x 5 seeds = 90 runs
 ```
 
-It deliberately uses three matched seeds (101, 202, and 303). Node 0 values
-are drawn from the matching three seeds in the main archive; nodes 3 and 27
-are the 54 new pilot runs. The pilot is reported as exploratory, not as another
-five-seed confirmatory comparison.
+It uses the same five matched seeds (101, 202, 303, 404, and 505) as the main
+experiment. Node 0 values are drawn from the matching main-archive runs; nodes
+3 and 27 are the 90 additional runs. The study remains limited to three
+destination labels and three rates, so its conclusions are restricted to those
+tested conditions.
 
 The supplementary hotspot-share sensitivity experiment contains 180 runs:
 
@@ -77,7 +78,7 @@ bound and is reported as an overloaded stress condition.
 | `02_booksim_main_experiments/01_mesh_torus_64_endpoints_5_seeds/` | Mesh/Torus logs, four base configurations, and 140-run manifest |
 | `02_booksim_main_experiments/02_fat_tree_64_endpoints_5_seeds/` | Fat-Tree configurations and logs; the paper uses the 70 runs at its seven matched rates |
 | `02_booksim_main_experiments/03_dragonfly_72_endpoints_5_seeds/` | Unequal-size supplementary work, not part of the manuscript's matched three-topology comparison |
-| `05_supplementary_hotspot_position_experiment_20260915/` | Three-seed hotspot-position pilot and archived `hotspot_mix` source files |
+| `05_supplementary_hotspot_position_experiment_20260915/` | Five-seed hotspot-position study and archived `hotspot_mix` source files |
 | `03_gem5_audit_experiments_not_for_main_comparison/` | Legacy system-level audit data; explicitly excluded from the paper comparison |
 | `05_run_and_summary_scripts/` | Historical collection/plotting scripts; read its README before use |
 | `06_sensitivity_experiments/hotspot_percentage_sensitivity_completed_20261125/` | Completed 180-run hotspot-share sweep, raw logs, configurations, analysis scripts, figure, and isolated BookSim2 environment |

@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 PAPER = REPO / "paper_reproduction"
 RATES = {0.02, 0.04, 0.06, 0.07, 0.075, 0.08, 0.10}
 SEEDS = {101, 202, 303, 404, 505}
-PILOT_SEEDS = {101, 202, 303}
+PILOT_SEEDS = SEEDS
 COMPLETED = {"OK", "STABLE"}
 TOLERANCE = 1e-7
 
@@ -137,8 +137,8 @@ def main() -> int:
             errors.append(f"main seed coverage mismatch: {key}")
 
     pilot_rows = read_csv(archived_pilot)
-    if len(pilot_rows) != 54:
-        errors.append(f"expected 54 pilot attempts, found {len(pilot_rows)}")
+    if len(pilot_rows) != 90:
+        errors.append(f"expected 90 pilot attempts, found {len(pilot_rows)}")
     pilot_groups: dict[tuple[str, int, float], list[dict[str, str]]] = defaultdict(list)
     pilot_status: Counter[str] = Counter()
     pilot_root = archived_pilot.parent
@@ -164,7 +164,7 @@ def main() -> int:
     if set(pilot_groups) != expected_pilot:
         errors.append("pilot factorial cells do not match 3 topologies x 2 nodes x 3 rates")
     for key, rows in pilot_groups.items():
-        if {int(row["seed"]) for row in rows} != PILOT_SEEDS or len(rows) != 3:
+        if {int(row["seed"]) for row in rows} != PILOT_SEEDS or len(rows) != 5:
             errors.append(f"pilot seed coverage mismatch: {key}")
 
     manifest_rows = read_csv(REPO / "02_booksim_main_experiments" / "01_mesh_torus_64_endpoints_5_seeds" / "run_manifest.csv")

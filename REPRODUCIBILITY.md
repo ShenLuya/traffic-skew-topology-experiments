@@ -28,7 +28,7 @@ check:
 - exactly 210 matched main attempts;
 - five-seed coverage for every topology/traffic/rate cell;
 - 140 Mesh/Torus and 70 paper-rate Fat-Tree attempts;
-- exactly 54 new pilot attempts and three-seed coverage;
+- exactly 90 new position-study attempts and five-seed coverage;
 - completed versus threshold-exit agreement between CSV files and logs;
 - final latency, injected-rate, and accepted-rate agreement where a run
   completed;
@@ -76,8 +76,9 @@ used by the current manuscript. They are not overwritten by default.
 - Main means and 95% intervals use the five predefined seeds when all five
   completed. The interval is a two-sided Student-t interval with 4 degrees of
   freedom.
-- The position pilot uses three matched seeds and a Student-t interval with 2
-  degrees of freedom. It is explicitly exploratory.
+- The position study uses five matched seeds and a Student-t interval with 4
+  degrees of freedom. Its conclusions remain limited to the tested positions
+  and rates.
 - LDF is the ratio of the five-seed hotspot mean latency to the five-seed
   uniform mean latency at the same topology and offered rate. No confidence
   interval for this ratio is claimed.
@@ -131,9 +132,9 @@ The default `smoke` mode writes to a new `rerun_logs/` directory. The script
 does not overwrite the archived logs. Read and compare the smoke output before
 running `all`.
 
-### Fat-Tree and position pilot
+### Fat-Tree and position study
 
-Fat-Tree already contains per-run configuration files. The position pilot also
+Fat-Tree already contains per-run configuration files. The position study also
 contains its exact configurations and a portable runner. The manuscript's
 matched main comparison excludes Fat-Tree rate 0.01, Dragonfly, and all gem5
 results.

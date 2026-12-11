@@ -1,0 +1,389 @@
+BEGIN Configuration File: /mnt/c/Users/ShenLuya/Documents/科研/tmp/position_seed_404_505_20261211_v2/configs/torus_hotspot_node3_rate0.08_seed505.conf
+topology = torus;
+k = 8;
+n = 2;
+routing_function = min_adapt;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = hotspot_mix({3,20});
+injection_rate = 0.08;
+
+END Configuration File: /mnt/c/Users/ShenLuya/Documents/科研/tmp/position_seed_404_505_20261211_v2/configs/torus_hotspot_node3_rate0.08_seed505.conf
+OVERRIDE Parameter: seed=505
+Class 0:
+Packet latency average = 32.9196
+	minimum = 6
+	maximum = 164
+Network latency average = 32.9196
+	minimum = 6
+	maximum = 164
+Slowest packet = 2728
+Flit latency average = 32.9196
+	minimum = 6
+	maximum = 164
+Slowest flit = 2728
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0791406
+	minimum = 0.061 (at node 41)
+	maximum = 0.099 (at node 38)
+Accepted packet rate average = 0.0764062
+	minimum = 0.048 (at node 46)
+	maximum = 0.941 (at node 3)
+Injected flit rate average = 0.0791406
+	minimum = 0.061 (at node 41)
+	maximum = 0.099 (at node 38)
+Accepted flit rate average= 0.0764062
+	minimum = 0.048 (at node 46)
+	maximum = 0.941 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 175 (0 measured)
+latency change    = 1
+throughput change = 1
+Class 0:
+Packet latency average = 38.7847
+	minimum = 6
+	maximum = 513
+Network latency average = 38.7847
+	minimum = 6
+	maximum = 513
+Slowest packet = 7447
+Flit latency average = 38.7847
+	minimum = 6
+	maximum = 513
+Slowest flit = 7447
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0793203
+	minimum = 0.064 (at node 41)
+	maximum = 0.0945 (at node 15)
+Accepted packet rate average = 0.0775156
+	minimum = 0.0495 (at node 23)
+	maximum = 0.9465 (at node 3)
+Injected flit rate average = 0.0793203
+	minimum = 0.064 (at node 41)
+	maximum = 0.0945 (at node 15)
+Accepted flit rate average= 0.0775156
+	minimum = 0.0495 (at node 23)
+	maximum = 0.9465 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 231 (0 measured)
+latency change    = 0.151222
+throughput change = 0.0143116
+Class 0:
+Packet latency average = 57.4879
+	minimum = 6
+	maximum = 751
+Network latency average = 57.4879
+	minimum = 6
+	maximum = 751
+Slowest packet = 11239
+Flit latency average = 57.4879
+	minimum = 6
+	maximum = 751
+Slowest flit = 11239
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0783281
+	minimum = 0.051 (at node 21)
+	maximum = 0.102 (at node 51)
+Accepted packet rate average = 0.0764062
+	minimum = 0.038 (at node 35)
+	maximum = 0.965 (at node 3)
+Injected flit rate average = 0.0783281
+	minimum = 0.051 (at node 21)
+	maximum = 0.102 (at node 51)
+Accepted flit rate average= 0.0764062
+	minimum = 0.038 (at node 35)
+	maximum = 0.965 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 354 (0 measured)
+latency change    = 0.325342
+throughput change = 0.0145194
+Warmed up ...Time used is 3000 cycles
+Class 0:
+Packet latency average = 48.5662
+	minimum = 6
+	maximum = 966
+Network latency average = 48.5662
+	minimum = 6
+	maximum = 966
+Slowest packet = 15197
+Flit latency average = 67.9236
+	minimum = 6
+	maximum = 1212
+Slowest flit = 13830
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.079875
+	minimum = 0.063 (at node 63)
+	maximum = 0.105 (at node 19)
+Accepted packet rate average = 0.0779531
+	minimum = 0.044 (at node 35)
+	maximum = 0.974 (at node 3)
+Injected flit rate average = 0.079875
+	minimum = 0.063 (at node 63)
+	maximum = 0.105 (at node 19)
+Accepted flit rate average= 0.0779531
+	minimum = 0.044 (at node 35)
+	maximum = 0.974 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 477 (465 measured)
+latency change    = 0.183703
+throughput change = 0.0198437
+Class 0:
+Packet latency average = 65.3573
+	minimum = 6
+	maximum = 1570
+Network latency average = 65.3573
+	minimum = 6
+	maximum = 1570
+Slowest packet = 17220
+Flit latency average = 75.6805
+	minimum = 6
+	maximum = 1570
+Slowest flit = 17220
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0811641
+	minimum = 0.0685 (at node 29)
+	maximum = 0.0925 (at node 21)
+Accepted packet rate average = 0.0798047
+	minimum = 0.053 (at node 37)
+	maximum = 0.973 (at node 3)
+Injected flit rate average = 0.0811641
+	minimum = 0.0685 (at node 29)
+	maximum = 0.0925 (at node 21)
+Accepted flit rate average= 0.0798047
+	minimum = 0.053 (at node 37)
+	maximum = 0.973 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 528 (528 measured)
+latency change    = 0.256912
+throughput change = 0.0232012
+Class 0:
+Packet latency average = 73.303
+	minimum = 6
+	maximum = 2072
+Network latency average = 73.303
+	minimum = 6
+	maximum = 2072
+Slowest packet = 19406
+Flit latency average = 80.0962
+	minimum = 6
+	maximum = 2072
+Slowest flit = 19406
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0800625
+	minimum = 0.07 (at node 47)
+	maximum = 0.095 (at node 38)
+Accepted packet rate average = 0.0786927
+	minimum = 0.0536667 (at node 59)
+	maximum = 0.971333 (at node 3)
+Injected flit rate average = 0.0800625
+	minimum = 0.07 (at node 47)
+	maximum = 0.095 (at node 38)
+Accepted flit rate average= 0.0786927
+	minimum = 0.0536667 (at node 59)
+	maximum = 0.971333 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 617 (617 measured)
+latency change    = 0.108396
+throughput change = 0.0141307
+Class 0:
+Packet latency average = 75.5567
+	minimum = 6
+	maximum = 2871
+Network latency average = 75.5567
+	minimum = 6
+	maximum = 2871
+Slowest packet = 19776
+Flit latency average = 80.6457
+	minimum = 6
+	maximum = 2871
+Slowest flit = 19776
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0804531
+	minimum = 0.06975 (at node 12)
+	maximum = 0.09125 (at node 21)
+Accepted packet rate average = 0.0781719
+	minimum = 0.055 (at node 43)
+	maximum = 0.96975 (at node 3)
+Injected flit rate average = 0.0804531
+	minimum = 0.06975 (at node 12)
+	maximum = 0.09125 (at node 21)
+Accepted flit rate average= 0.0781719
+	minimum = 0.055 (at node 43)
+	maximum = 0.96975 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 938 (938 measured)
+latency change    = 0.0298273
+throughput change = 0.00666267
+Class 0:
+Packet latency average = 84.092
+	minimum = 6
+	maximum = 3980
+Network latency average = 84.092
+	minimum = 6
+	maximum = 3980
+Slowest packet = 19785
+Flit latency average = 88.0271
+	minimum = 6
+	maximum = 3980
+Slowest flit = 19785
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0806188
+	minimum = 0.0702 (at node 12)
+	maximum = 0.091 (at node 58)
+Accepted packet rate average = 0.078475
+	minimum = 0.0572 (at node 43)
+	maximum = 0.9682 (at node 3)
+Injected flit rate average = 0.0806188
+	minimum = 0.0702 (at node 12)
+	maximum = 0.091 (at node 58)
+Accepted flit rate average= 0.078475
+	minimum = 0.0572 (at node 43)
+	maximum = 0.9682 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 1040 (1040 measured)
+latency change    = 0.1015
+throughput change = 0.0038627
+Class 0:
+Packet latency average = 95.3165
+	minimum = 6
+	maximum = 4787
+Network latency average = 95.3165
+	minimum = 6
+	maximum = 4787
+Slowest packet = 19934
+Flit latency average = 98.4731
+	minimum = 6
+	maximum = 4787
+Slowest flit = 19934
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0803724
+	minimum = 0.071 (at node 12)
+	maximum = 0.0873333 (at node 58)
+Accepted packet rate average = 0.0782474
+	minimum = 0.056 (at node 35)
+	maximum = 0.9695 (at node 3)
+Injected flit rate average = 0.0803724
+	minimum = 0.071 (at node 12)
+	maximum = 0.0873333 (at node 58)
+Accepted flit rate average= 0.0782474
+	minimum = 0.056 (at node 35)
+	maximum = 0.9695 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 1170 (1170 measured)
+latency change    = 0.11776
+throughput change = 0.00290878
+Class 0:
+Packet latency average = 95.2605
+	minimum = 6
+	maximum = 4806
+Network latency average = 95.2605
+	minimum = 6
+	maximum = 4806
+Slowest packet = 26222
+Flit latency average = 97.9845
+	minimum = 6
+	maximum = 4806
+Slowest flit = 26222
+Fragmentation average = 0
+	minimum = 0
+	maximum = 0
+Injected packet rate average = 0.0803906
+	minimum = 0.0704286 (at node 12)
+	maximum = 0.0888571 (at node 58)
+Accepted packet rate average = 0.0777366
+	minimum = 0.0557143 (at node 35)
+	maximum = 0.970429 (at node 3)
+Injected flit rate average = 0.0803906
+	minimum = 0.0704286 (at node 12)
+	maximum = 0.0888571 (at node 58)
+Accepted flit rate average= 0.0777366
+	minimum = 0.0557143 (at node 35)
+	maximum = 0.970429 (at node 3)
+Injected packet length average = 1
+Accepted packet length average = 1
+Total in-flight flits = 1543 (1543 measured)
+latency change    = 0.000587858
+throughput change = 0.00657076
+Draining all recorded packets ...
+Class 0:
+Remaining flits: 21073 22028 22272 22761 22965 23554 23674 23840 24098 24226 [...] (1728 flits)
+Measured flits: 21073 22028 22272 22761 22965 23554 23674 23840 24098 24226 [...] (1115 flits)
+Class 0:
+Remaining flits: 21073 22272 22761 22965 23554 23674 23840 24098 24226 24251 [...] (1569 flits)
+Measured flits: 21073 22272 22761 22965 23554 23674 23840 24098 24226 24251 [...] (856 flits)
+Class 0:
+Remaining flits: 22272 22761 23554 23674 23840 24098 24226 24251 24349 24363 [...] (1739 flits)
+Measured flits: 22272 22761 23554 23674 23840 24098 24226 24251 24349 24363 [...] (766 flits)
+Class 0:
+Remaining flits: 22272 22761 23554 23674 23840 24098 24226 24251 24349 24363 [...] (2091 flits)
+Measured flits: 22272 22761 23554 23674 23840 24098 24226 24251 24349 24363 [...] (728 flits)
+Class 0:
+Remaining flits: 23554 23674 23840 24098 24226 24251 24706 24964 25205 25454 [...] (2311 flits)
+Measured flits: 23554 23674 23840 24098 24226 24251 24706 24964 25205 25454 [...] (614 flits)
+Class 0:
+Remaining flits: 23674 23840 24098 24226 24251 24706 24964 25205 25454 25864 [...] (2375 flits)
+Measured flits: 23674 23840 24098 24226 24251 24706 24964 25205 25454 25864 [...] (338 flits)
+Class 0:
+Remaining flits: 23674 24098 24226 24251 24706 24964 25205 25864 25940 25969 [...] (2453 flits)
+Measured flits: 23674 24098 24226 24251 24706 24964 25205 25864 25940 25969 [...] (276 flits)
+Class 0:
+Remaining flits: 23674 24098 24226 24251 24706 24964 25205 25864 25940 25969 [...] (2702 flits)
+Measured flits: 23674 24098 24226 24251 24706 24964 25205 25864 25940 25969 [...] (214 flits)
+Class 0:
+Remaining flits: 23674 24098 24226 24251 24706 24964 25205 25864 25969 26407 [...] (3104 flits)
+Measured flits: 23674 24098 24226 24251 24706 24964 25205 25864 25969 26407 [...] (190 flits)
+Class 0:
+Remaining flits: 23674 24098 24226 24251 24706 24964 25205 25864 25969 26407 [...] (2944 flits)
+Measured flits: 23674 24098 24226 24251 24706 24964 25205 25864 25969 26407 [...] (187 flits)
+Class 0:
+Remaining flits: 24098 24226 24251 24964 25205 25864 25969 26407 26564 26573 [...] (2995 flits)
+Measured flits: 24098 24226 24251 24964 25205 25864 25969 26407 26564 26573 [...] (180 flits)
+Class 0:
+Remaining flits: 24098 24226 24251 24964 25205 25864 26564 26573 26651 26844 [...] (3183 flits)
+Measured flits: 24098 24226 24251 24964 25205 25864 26564 26573 26651 26844 [...] (156 flits)
+Average latency for class 0 exceeded 500 cycles. Aborting simulation.
+Simulation unstable, ending ...
+Total run time 3.89552

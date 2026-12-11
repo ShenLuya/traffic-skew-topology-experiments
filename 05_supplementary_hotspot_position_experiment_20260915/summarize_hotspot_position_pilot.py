@@ -14,7 +14,7 @@ SUMMARY_OUT = BASE / "summary.csv"
 COMPARISON_OUT = BASE / "comparison_with_node0.csv"
 
 NAME_RE = re.compile(
-    r"^(mesh|torus|fattree)_hotspot_node(3|27)_rate(0\.06|0\.075|0\.08)_seed(101|202|303)\.txt$"
+    r"^(mesh|torus|fattree)_hotspot_node(3|27)_rate(0\.06|0\.075|0\.08)_seed(101|202|303|404|505)\.txt$"
 )
 LAT_RE = re.compile(r"^Packet latency average = ([0-9.eE+-]+) \(1 samples\)$", re.M)
 INJ_RE = re.compile(r"^Injected packet rate average = ([0-9.eE+-]+) \(1 samples\)$", re.M)
@@ -72,8 +72,8 @@ for key, group in sorted(groups.items()):
     stable = [row for row in group if row["status"] == "STABLE"]
     values = [row["latency_cycles"] for row in stable]
     std = statistics.stdev(values) if len(values) > 1 else (0.0 if values else None)
-    t_95 = 4.302652729911275 if len(values) == 3 else None
-    ci95 = t_95 * std / math.sqrt(3) if t_95 is not None else None
+    t_95 = 2.7764451051977987 if len(values) == 5 else None
+    ci95 = t_95 * std / math.sqrt(len(values)) if t_95 is not None else None
     summary.append(
         {
             "topology": key[0],
@@ -106,8 +106,8 @@ if len(sys.argv) > 1:
         main_log_root = Path(sys.argv[2])
         node0_runs = {}
         main_name_res = (
-            re.compile(r"^(mesh|torus)_hotspotmix_rate(0\.06|0\.075|0\.08)_seed(101|202|303)\.txt$"),
-            re.compile(r"^fattree64_hotspotmix_(0\.06|0\.075|0\.08)_seed(101|202|303)\.txt$"),
+            re.compile(r"^(mesh|torus)_hotspotmix_rate(0\.06|0\.075|0\.08)_seed(101|202|303|404|505)\.txt$"),
+            re.compile(r"^fattree64_hotspotmix_(0\.06|0\.075|0\.08)_seed(101|202|303|404|505)\.txt$"),
         )
         for path in main_log_root.rglob("*.txt"):
             match = main_name_res[0].match(path.name)
@@ -139,7 +139,7 @@ if len(sys.argv) > 1:
                 **row,
                 "node0_status": baseline["status"] if baseline else "MISSING",
                 "node0_mean_latency_cycles": baseline["mean_latency_cycles"] if baseline else "",
-                "node0_seed_count": 3 if len(sys.argv) > 2 else 5,
+                "node0_seed_count": 5,
                 "latency_ratio_vs_node0": (
                     float(row["mean_latency_cycles"]) / float(baseline["mean_latency_cycles"])
                     if baseline and row["mean_latency_cycles"] and baseline["mean_latency_cycles"]

@@ -60,7 +60,15 @@ def main() -> None:
     paths.update(path for path in (ft / "logs").glob("*.txt") if path.is_file() and paper_rate(path))
 
     pilot = REPO / "05_supplementary_hotspot_position_experiment_20260915"
-    for name in ("README.md", "raw_runs.csv", "summary.csv", "comparison_with_node0.csv", "run_hotspot_position_pilot.sh", "summarize_hotspot_position_pilot.py"):
+    for name in (
+        "README.md",
+        "PRELIMINARY_RESULTS.md",
+        "raw_runs.csv",
+        "summary.csv",
+        "comparison_with_node0.csv",
+        "run_hotspot_position_pilot.sh",
+        "summarize_hotspot_position_pilot.py",
+    ):
         paths.add(pilot / name)
     paths.update(path for path in (pilot / "configs").glob("*.conf") if path.is_file())
     paths.update(path for path in (pilot / "logs").glob("*.txt") if path.is_file())
