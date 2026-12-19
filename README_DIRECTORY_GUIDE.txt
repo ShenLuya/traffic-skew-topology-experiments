@@ -22,6 +22,7 @@ Directory scope:
     - configs and logs: 270 application runs and three baseline controls.
 - 09_sensitivity_256: hotspot probability sweep at 256 endpoints.
 - 10_hdfs_v3: paired simulations from HDFS read patterns.
+- 11_internal_congestion: 585 instrumented BookSim2 replays, counters, three calibration checks and offline router maps. See methods/verify.py for validation.
 - paper_reproduction: canonical paper-facing data, verification code, and regenerated figures.
 
 Important boundaries:

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络内部拥塞 · 64 端点 BookSim2</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f8fa;color:#1b3446;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1190px;margin:auto;padding:32px 24px}h1{font-size:clamp(24px,4vw,36px);margin:4px 0 8px;letter-spacing:-.035em}h2{font-size:21px;margin:28px 0 8px}
+p{margin:6px 0 14px;color:#486071}small{font-size:13px;color:#546b7b}header{font-weight:650;color:#057566;letter-spacing:.06em;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 12px}label{font-size:13px;font-weight:600}select{font:inherit;font-size:15px;color:#163e52;border:1px solid #b4c6cd;background:white;border-radius:7px;padding:9px;display:block;margin-top:4px;max-width:100%}
+.box,.card{background:white;border:1px solid #dae3e8;border-radius:12px;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #edf1f2}th{font-size:13px;color:#4c6576;background:#edf3f4}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}tr:nth-child(3n) td{border-bottom:2px solid #c8d6da}tr:hover td{background:#ebf9f6}tr:last-child td{border:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:16px 0}
+.card{padding:14px}h3{font-size:15px;margin:0 0 9px}.map{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.cell{aspect-ratio:1;display:grid;place-items:center;border-radius:3px;font-size:12px;cursor:default}.hot{outline:2px solid #d34127;outline-offset:-2px;font-weight:750}.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;align-items:center}
+.legend i{width:15px;height:15px;display:inline-block;margin-right:4px;vertical-align:middle;border-radius:3px}#hint{font-weight:650;min-height:25px;color:#065f57}summary{font-weight:600;cursor:pointer}details{padding:15px 0}li{margin:8px 0}
+@media(max-width:760px){main{padding:20px 12px}.grid{grid-template-columns:1fr}.cell{aspect-ratio:auto;height:32px}td,th{padding:7px 9px}}
+</style>
+<main>
+<header>BOOKSIM2　/　64 端点　/　585 次配对运行</header>
+<h1>热点换位置后，数据包在哪里等？</h1>
+<p>三种网络配置共用同一个模拟器。所有内部计数都取第 3000 到 5999 周期，包含空闲周期。</p>
+<div class="controls">
+<label>流量与负载<select id="work"></select></label>
+<label>随机种子<select id="seed"><option value="all">5 个种子的均值</option><option>101</option><option>202</option><option>303</option><option>404</option><option>505</option></select></label>
+<label>查看路由器热图<select id="top"><option value="mesh">Mesh / dor</option><option value="torus">Torus / min_adapt</option><option value="fattree">Fat-Tree / nca</option></select></label>
+</div>
+<p id="desc"></p>
+<div class="box"><table><thead><tr><th>配置</th><th>目的端点</th><th>热点接收<br>包 / 周期</th><th>最高链路<br>利用率</th><th>最忙输入口<br>平均占用</th><th>每跳额外<br>等待</th><th>其中同 VC<br>排队</th><th>发送端<br>等待</th><th>网内<br>延迟</th><th>触发阈值<br>次数</th></tr></thead><tbody id="body"></tbody></table></div>
+<small>时间单位为周期。每跳等待按离开输入缓冲的 flit 计算。发送端等待和网内延迟按观察期内到达的数据包计算。触发阈值的运行保留早期观测，不能视为稳定运行。</small>
+<h2>各路由器最忙输入口的平均占用率</h2>
+<p id="layout"></p>
+<div class="legend" id="legend"></div>
+<div id="maps" class="grid"></div>
+<div id="hint" aria-live="polite">将鼠标移到色块上，或点按色块，查看路由器的具体数据。</div>
+<details open><summary>怎么读这些数字</summary>
+<ul>
+<li>每条有向链路每周期最多发送一个 flit。表中最高链路利用率取所有可用内部链路的最大值，不含端点注入和接收链路。</li>
+<li>每个输入口有 16 个虚拟通道（VC），共能容纳 256 个 flit。先求各输入口在 3000 周期内的平均占用，再取最大值。五种子模式对每次运行的统计值取算术平均。</li>
+<li>每跳额外等待是输入缓冲停留时间扣除最低 1 周期。其中同 VC 排队是等待同一虚拟通道中前序 flit 离开的时间。其余部分可能包含仲裁、下游缓冲不足等因素。</li>
+<li>比较原论文延迟时请用原来的统计口径。这里按到达时间截取，未到达的积压包不会计入延迟均值。热点接收率高并不能单独证明拥塞的成因。</li>
+<li>HDFS 使用真实读取计数，出租车使用 Spark 分区字节量。包的到达时刻来自模型。匹配负载按预期热点需求调整全网流量，不能同时保持全网负载不变。</li>
+</ul></details>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), tops={mesh:'Mesh',torus:'Torus',fattree:'Fat-Tree'};
+for(let rate of ['0.06','0.075','0.08'])el('work').add(new Option('人工单热点 20% · λ = '+rate,'single_'+rate));
+for(let [key,w] of Object.entries({reads5:'HDFS · 5 客户端',reads10:'HDFS · 10 客户端',pickup:'出租车 · 上车区',dropoff:'出租车 · 下车区',pair:'出租车 · 起终点组合'}))
+for(let [l,n] of [['fixed','固定负载'],['matched','匹配热点需求']])el('work').add(new Option(w+' · '+n,key+'_'+l));
+el('work').value='single_0.075';
+const breaks=[0,.001,.005,.01,.05,.1,.25,.5],colors=['#edf5f7','#cee9e9','#9ed9d4','#6ec3ba','#36a89c','#147e7a','#095863','#082e46'];
+function color(x){let i=0;while(i+1<breaks.length&&x>=breaks[i+1])i++;return colors[i]}
+const pct=x=>(x*100).toFixed(2)+'%';
+el('legend').innerHTML=breaks.map((x,i)=>'<span><i style="background:'+colors[i]+'"></i>'+x*100+'–'+((breaks[i+1]||1)*100)+'%</span>').join('')+'<span><i class="hot"></i>目标接收端连接的路由器</span>';
+function render(){
+ const work=el('work').value,top=el('top').value,s=el('seed').value,seeds=s=='all'?[101,202,303,404,505]:[s];
+ el('maps').replaceChildren();el('body').replaceChildren();
+ el('layout').textContent=top=='fattree'?'上排是 8 台根层路由器，下排是 8 台叶层路由器。端点 0 和 3 连接同一台叶层路由器。':'按 8 × 8 路由器编号排列。只有 Mesh 具有物理意义上的角落和边缘。';
+ el('hint').textContent='将鼠标移到色块上，或点按色块，查看路由器的具体数据。';
+ for(let t of Object.keys(tops))for(let pos of [0,3,27]){
+  const rows=seeds.map(z=>data[[work,t,pos,z].join('/')]),r=rows[0];
+  const means=k=>r[k].map((_,i)=>rows.reduce((s,x)=>s+x[k][i],0)/rows.length);
+  const v=means('v'),h=means('h');
+  el('desc').textContent='每端点名义注入率 λ = '+r.rate.toFixed(6)+'。'+(work.startsWith('single')?'指定接收端占 20%，其余流量在另外 63 个端点均分。':work.startsWith('reads')?'移动最忙的读取客户端，和空闲位置交换。':'移动最忙的分区，和目标位置原有分区交换。');
+  let tr=el('body').insertRow();
+  for(const x of [tops[t],pos,v[0].toFixed(3),pct(v[1]),pct(v[2]),...v.slice(3).map(x=>x.toFixed(3)),rows.reduce((a,b)=>a+b.stop,0)+'/'+rows.length])tr.insertCell().textContent=x;
+  if(t!=top)continue;
+  let outer=document.createElement('section');outer.className='card';
+  outer.innerHTML='<h3>'+tops[t]+'　·　端点 '+pos+'</h3><div class="map"></div>';
+  h.forEach((x,i)=>{
+    let cell=document.createElement('span');cell.className='cell'+(i===r.hot?' hot':'');
+    cell.style.background=color(x);cell.style.color=x>=.1?'white':'#143047';cell.textContent=i;cell.tabIndex=0;
+    cell.title='端点 '+pos+'　路由器 '+i+'　最忙输入口平均占用 '+pct(x);
+    cell.onmouseenter=cell.onclick=cell.onfocus=()=>el('hint').textContent=cell.title;
+    outer.lastChild.append(cell);
+  });el('maps').append(outer);
+ }
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=render);render();
+</script></html>

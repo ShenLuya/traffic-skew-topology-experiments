@@ -1,0 +1,14 @@
+{
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "system": "Linux-4.4.0-26100-Microsoft-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "source": "06_sensitivity_experiments/hotspot_percentage_sensitivity_completed_20261125/02_booksim2_reproduction_environment/src",
+  "patch": "7631aeb9ec07be5fbb5ed26df8a7e6ae0d0a00338b992bc954361e2b473c8a92",
+  "source_files": {
+    "trafficmanager.cpp": "03200c0b80ddd8e1921e732579aa53db09c66a3cc9cb3d0dc2baa64d35126279",
+    "routers/iq_router.cpp": "e9765ad128555d6f92b90e7c7e47a5748eff8e5ada7330243845d8b803a47394",
+    "monitor.hpp": "cef3d71aaad2c8160649a8da21f95c9605ad2a323707e61b56fc93d129713b68",
+    "traffic.cpp": "874207df0277ad9e12bc2651d2c62c3e2b2994c82378158a10d9e463cf456900"
+  },
+  "binary_sha256": "fa3f6db7d8fa35d1f233cb53c7e8edfe85b07ce2ece379b8714a84570d922cbe"
+}

@@ -18,6 +18,7 @@ The repository has two purposes:
 | Does size affect hotspot sensitivity? | [256-endpoint comparison](07_scale_256/) and [probability sweep](09_sensitivity_256/) | Matched synthetic demand across sizes |
 | How does a Spark shuffle behave? | [NYC taxi trips](08_application_workloads/) | [Spark measurements](08_application_workloads/spark/) → [matrices](08_application_workloads/inputs/) → [270 BookSim2 runs](08_application_workloads/booksim64/) |
 | How do HDFS read patterns behave? | [HDFS v3](10_hdfs_v3/) | Two reader counts and 180 BookSim2 runs |
+| Where do packets queue? | [Internal congestion](11_internal_congestion/) | 585 instrumented replays of 64-endpoint cases, [tables](11_internal_congestion/results/) and [offline router maps](11_internal_congestion/congestion.html) |
 
 The two application studies use measured demand patterns and synthetic packet timing.
 Their finite-batch latency measurements include source waiting and a drain phase.
