@@ -123,31 +123,27 @@ readme.getRange("A1:B1").format = {
   verticalAlignment: "center",
 };
 readme.getRange("A1:B1").format.rowHeight = 34;
-readme.getRange("A3:B11").values = [
+readme.getRange("A3:B9").values = [
   ["Item", "Definition"],
   ["Main comparison", "Mesh, Torus, and Fat-Tree; 64 endpoints each"],
-  ["Supplementary result", "Dragonfly; 72 endpoints because the BookSim configuration cannot instantiate 64"],
   ["Traffic patterns", "Uniform random and 20% hotspot to node 0"],
   ["Seeds", "101, 202, 303, 404, 505"],
   ["Common injection rates", "0.02, 0.04, 0.06, 0.07, 0.075, 0.08, 0.10 flits/node/cycle"],
   ["Error bars", "Two-sided 95% confidence interval using Student's t, df=4"],
   ["Unstable", "BookSim reported Simulation unstable; latency is intentionally blank, not zero"],
-  ["Dragonfly scan", "Seed 101 only; used to locate the hotspot saturation boundary, not as a five-seed mean"],
 ];
 readme.getRange("A3:B3").format = { fill: "#DCEAF0", font: { bold: true, color: "#163D4F" } };
-readme.getRange("A3:B11").format.borders = { insideHorizontal: { style: "thin", color: "#D7E0E5" }, outside: { style: "thin", color: "#9FB4BF" } };
-readme.getRange("A3:B11").format.wrapText = true;
+readme.getRange("A3:B9").format.borders = { insideHorizontal: { style: "thin", color: "#D7E0E5" }, ...Object.fromEntries(["top", "bottom", "left", "right"].map(edge => [edge, { style: "thin", color: "#9FB4BF" }])) };
+readme.getRange("A3:B9").format.wrapText = true;
 readme.getRange("A:A").format.columnWidth = 25;
 readme.getRange("B:B").format.columnWidth = 75;
-readme.getRange("A3:B11").format.autofitRows();
+readme.getRange("A3:B9").format.autofitRows();
 
 const sheets = [
   ["Main64Summary", "main_64endpoint_summary.csv", "Main64SummaryTable"],
   ["AllSummary", "all_topologies_summary.csv", "AllSummaryTable"],
   ["MeshTorusRaw", "mesh_torus_raw_runs.csv", "MeshTorusRawTable"],
   ["FatTreeRaw", "fattree64_raw_runs.csv", "FatTreeRawTable"],
-  ["DragonflyRaw", "dragonfly72_raw_runs.csv", "DragonflyRawTable"],
-  ["DragonflyScan", "dragonfly72_hotspot_boundary_scan.csv", "DragonflyScanTable"],
 ];
 
 for (const [sheetName, fileName, tableName] of sheets) {
@@ -157,6 +153,7 @@ for (const [sheetName, fileName, tableName] of sheets) {
   styleTable(sheet, matrix, tableName);
 }
 
+workbook.recalculate();
 const output = await SpreadsheetFile.exportXlsx(workbook);
 await output.save(outputPath);
 
@@ -176,6 +173,6 @@ const errors = await workbook.inspect({
   summary: "formula error scan",
 });
 console.log(errors.ndjson);
-const preview = await workbook.render({ sheetName: "README", range: "A1:B11", scale: 1.5, format: "png" });
+const preview = await workbook.render({ sheetName: "README", range: "A1:B9", scale: 1.5, format: "png" });
 await fs.writeFile(path.join(base, "workbook_readme_preview.png"), new Uint8Array(await preview.arrayBuffer()));
 console.log(outputPath);

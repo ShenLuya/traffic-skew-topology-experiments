@@ -136,7 +136,7 @@ running `all`.
 
 Fat-Tree already contains per-run configuration files. The position study also
 contains its exact configurations and a portable runner. The manuscript's
-matched main comparison excludes Fat-Tree rate 0.01 and Dragonfly.
+matched main comparison excludes Fat-Tree rate 0.01.
 
 ### Hotspot-share sensitivity sweep
 
@@ -166,4 +166,3 @@ archived results should not be overwritten.
   position-pilot executables. These are material limitations for an exact
   historical source rebuild; they do not apply to the separately archived
   2026-11-25 hotspot-share environment.
-- The 72-endpoint BookSim Dragonfly runs are archived separately.

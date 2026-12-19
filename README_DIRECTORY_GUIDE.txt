@@ -9,7 +9,7 @@ Start here:
 
 Directory scope:
 - 01_final_summary: historical consolidated tables and inspection artifacts.
-- 02_booksim_main_experiments: BookSim main-experiment configurations and logs for the 64-endpoint Mesh, Torus, and Fat-Tree comparison. The 72-endpoint Dragonfly archive is retained separately and is not part of the matched comparison.
+- 02_booksim_main_experiments: BookSim main-experiment configurations and logs for the 64-endpoint Mesh, Torus, and Fat-Tree comparison.
 - 04_code_modification_archive: historical simulator and traffic-model code snapshots.
 - 05_supplementary_hotspot_position_experiment_20260915: the five-seed hotspot-position study.
 - 05_run_and_summary_scripts: historical BookSim run and summary programs. Read its README before use.
@@ -31,7 +31,6 @@ Important boundaries:
 - The archive verifier cross-checks run coverage, status classification, final metrics, and SHA-256 checksums.
 - The hotspot-position study contains 90 runs: 3 configurations x 2 additional hotspot destinations x 3 offered rates x 5 seeds.
 - The hotspot-percentage batch contains 180 runs: 4 hotspot shares x 3 offered rates x 3 configurations x 5 seeds.
-- The matched comparison excludes Dragonfly because it uses 72 endpoints.
 - Historical hotspot-traffic source snapshots and executable hashes are retained, but the original upstream BookSim commit and complete historical build environment were not preserved. The repository therefore supports archive verification and figure regeneration, not a claim of bit-for-bit reconstruction of every historical simulator run.
 - Raw logs are preserved as generated and may contain original local environment strings. They are evidence files, not reviewer-facing instructions.
 - The author has not yet selected a repository license; see LICENSE_SELECTION_REQUIRED.md.

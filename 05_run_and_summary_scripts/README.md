@@ -10,9 +10,7 @@ python paper_reproduction/redraw_figures.py
 
 ## Safety and status
 
-- `generate_final_booksim_figures.py` is a legacy plotter that includes the
-  unequal-size 72-endpoint Dragonfly supplement. It is not used by the current
-  three-topology manuscript.
+- `generate_final_booksim_figures.py` plots the historical 64-endpoint latency comparison.
 - `collect_final_booksim_results.py` is a historical collector. It uses
   `BOOKSIM_ROOT` and optionally `BOOKSIM_RESULTS_OUTPUT`; its default output is
   a new `collected_results/` folder beside the script.
