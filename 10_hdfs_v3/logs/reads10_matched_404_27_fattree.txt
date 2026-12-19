@@ -1,0 +1,70 @@
+APP_PLAN=schedules/reads10_matched_404_27.txt sha256=ce1c268f129a9073406e83e6623613fd83c60254b63009755bc9639a894743e9
+BEGIN Configuration File: configs/reads10_matched_404_27_fattree.conf
+topology = fattree;
+k = 8;
+n = 2;
+routing_function = nca;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.136975446429;
+seed = 404;
+
+END Configuration File: configs/reads10_matched_404_27_fattree.conf
+Fat Tree
+ k = 8 levels = 2
+ each switch - total radix =  16
+ # of switches = 16
+ # of channels = 128
+ # of nodes ( size of network ) = 64
+APP_COUNTS 104756 104756 104756 104554 78545 1562450 202 12037
+Draining remaining packets ...
+Time taken is 12041 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 19.8924 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 177 (1 samples)
+Network latency average = 19.8924 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 177 (1 samples)
+Flit latency average = 19.8965 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 177 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.408952 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.964345 (1 samples)
+Accepted packet rate average = -0.409879 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -2.89903 (1 samples)
+Injected flit rate average = -0.408952 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.964345 (1 samples)
+Accepted flit rate average = -0.409879 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -2.89903 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 2.76584 (1 samples)
+Total run time 5.51673
+
+EXIT_CODE=255

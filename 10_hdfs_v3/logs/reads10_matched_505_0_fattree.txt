@@ -1,0 +1,70 @@
+APP_PLAN=schedules/reads10_matched_505_0.txt sha256=5b7e64f115e1958ba712af58093fa5d386461a446877833c5fd16e8e07421964
+BEGIN Configuration File: configs/reads10_matched_505_0_fattree.conf
+topology = fattree;
+k = 8;
+n = 2;
+routing_function = nca;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.136975446429;
+seed = 505;
+
+END Configuration File: configs/reads10_matched_505_0_fattree.conf
+Fat Tree
+ k = 8 levels = 2
+ each switch - total radix =  16
+ # of switches = 16
+ # of channels = 128
+ # of nodes ( size of network ) = 64
+APP_COUNTS 105371 105371 105371 104885 79058 4167827 486 12115
+Draining remaining packets ...
+Time taken is 12119 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 52.7186 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 415 (1 samples)
+Network latency average = 52.7186 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 415 (1 samples)
+Flit latency average = 52.964 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 415 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.411623 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.952682 (1 samples)
+Accepted packet rate average = -0.413706 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -2.89837 (1 samples)
+Injected flit rate average = -0.411623 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.952682 (1 samples)
+Accepted flit rate average = -0.413706 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -2.89837 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 2.79332 (1 samples)
+Total run time 7.48729
+
+EXIT_CODE=255

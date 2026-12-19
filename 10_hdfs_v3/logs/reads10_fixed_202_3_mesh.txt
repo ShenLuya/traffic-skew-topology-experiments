@@ -1,0 +1,64 @@
+APP_PLAN=schedules/reads10_fixed_202_3.txt sha256=9d2a4fafe2f9be8c94c89a9d275b7e473237b59b8ddf3517ac49fccd92eea3cf
+BEGIN Configuration File: configs/reads10_fixed_202_3_mesh.conf
+topology = mesh;
+k = 8;
+n = 2;
+routing_function = dor;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.075000000000;
+seed = 202;
+
+END Configuration File: configs/reads10_fixed_202_3_mesh.conf
+APP_COUNTS 57322 57322 57322 57188 43004 1213159 134 12049
+Draining remaining packets ...
+Time taken is 12053 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 28.2104 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 79 (1 samples)
+Network latency average = 28.2104 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 79 (1 samples)
+Flit latency average = 28.2193 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 79 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.223905 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.493169 (1 samples)
+Accepted packet rate average = -0.224561 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -1.60613 (1 samples)
+Injected flit rate average = -0.223905 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.493169 (1 samples)
+Accepted flit rate average = -0.224561 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -1.60613 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 6.32204 (1 samples)
+Total run time 12.688
+
+EXIT_CODE=255

@@ -1,0 +1,64 @@
+APP_PLAN=schedules/reads5_fixed_505_3.txt sha256=7d52a857ca8a2d36c83f69ded64b1843ca1c2ea7fb742b7e8c9fe27b74dd3c2e
+BEGIN Configuration File: configs/reads5_fixed_505_3_torus.conf
+topology = torus;
+k = 8;
+n = 2;
+routing_function = min_adapt;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.075000000000;
+seed = 505;
+
+END Configuration File: configs/reads5_fixed_505_3_torus.conf
+APP_COUNTS 57517 57517 57517 56668 43048 5578321 849 12479
+Draining remaining packets ...
+Time taken is 12483 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 129.584 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 7595 (1 samples)
+Network latency average = 129.584 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 7595 (1 samples)
+Flit latency average = 130.541 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 7595 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.224134 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.475508 (1 samples)
+Accepted packet rate average = -0.226305 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -3.12363 (1 samples)
+Injected flit rate average = -0.224134 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.475508 (1 samples)
+Accepted flit rate average = -0.226305 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -3.12363 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 5.10405 (1 samples)
+Total run time 7.0125
+
+EXIT_CODE=255

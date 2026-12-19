@@ -1,0 +1,64 @@
+APP_PLAN=schedules/reads10_fixed_404_0.txt sha256=563b015da8387c5cbf2b6ee6eb31f49f70b951517a8e7057d56610c9e1a858f4
+BEGIN Configuration File: configs/reads10_fixed_404_0_torus.conf
+topology = torus;
+k = 8;
+n = 2;
+routing_function = min_adapt;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.075000000000;
+seed = 404;
+
+END Configuration File: configs/reads10_fixed_404_0_torus.conf
+APP_COUNTS 57398 57398 57398 57249 43043 1185221 149 12041
+Draining remaining packets ...
+Time taken is 12045 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 27.5357 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 66 (1 samples)
+Network latency average = 27.5357 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 66 (1 samples)
+Flit latency average = 27.5444 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 66 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.224108 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.525158 (1 samples)
+Accepted packet rate average = -0.22479 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -1.55848 (1 samples)
+Injected flit rate average = -0.224108 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -0.525158 (1 samples)
+Accepted flit rate average = -0.22479 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = -1.55848 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 5.07578 (1 samples)
+Total run time 6.58188
+
+EXIT_CODE=255
