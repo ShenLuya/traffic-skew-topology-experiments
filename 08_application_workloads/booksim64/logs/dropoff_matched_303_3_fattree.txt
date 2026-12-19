@@ -1,0 +1,71 @@
+APP_PLAN=schedules/dropoff_matched_303_3.txt sha256=b1f0f6edc2288906f7ded0f1c9257f6be51f913506475af4a502a1505993687f
+BEGIN Configuration File: configs/dropoff_matched_303_3_fattree.conf
+topology = fattree;
+k = 8;
+n = 2;
+routing_function = nca;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.236600768936;
+
+seed = 303;
+
+END Configuration File: configs/dropoff_matched_303_3_fattree.conf
+Fat Tree
+ k = 8 levels = 2
+ each switch - total radix =  16
+ # of switches = 16
+ # of channels = 128
+ # of nodes ( size of network ) = 64
+APP_COUNTS 181631 181631 181631 179437 136438 8439517 2194 12638
+Draining remaining packets ...
+Time taken is 12642 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 61.8561 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 1540 (1 samples)
+Network latency average = 61.8561 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 1540 (1 samples)
+Flit latency average = 61.8476 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 1540 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.710378 (1 samples)
+	minimum = -0.659114 (1 samples)
+	maximum = -0.742086 (1 samples)
+Accepted packet rate average = -0.712294 (1 samples)
+	minimum = -0.0443186 (1 samples)
+	maximum = -2.91103 (1 samples)
+Injected flit rate average = -0.710378 (1 samples)
+	minimum = -0.659114 (1 samples)
+	maximum = -0.742086 (1 samples)
+Accepted flit rate average = -0.712294 (1 samples)
+	minimum = -0.0443186 (1 samples)
+	maximum = -2.91103 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 2.77829 (1 samples)
+Total run time 7.94199
+
+EXIT_CODE=255

@@ -1,0 +1,33 @@
+{
+  "tlc": {
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "etag": "\"d6ebae95a45f284994e283e2df97c06f-3\""
+  },
+  "java": {
+    "link": "https://corretto.aws/downloads/resources/17.0.21.1.2/amazon-corretto-17.0.21.1.2-linux-x64.tar.gz",
+    "checksum": "d8a350b5988f58e6186ddc1db584af170e9d56862816d4a578e9570d85307e2c"
+  },
+  "spark": {
+    "comment_text": "",
+    "core-metadata": false,
+    "digests": {
+      "blake2b_256": "5f8fb616ef710932ccdbabd8511e08890a677482ab2967b7cf276c09a02bc64c",
+      "md5": "9fd2728936d165398a0c8076f1a33bd9",
+      "sha256": "6effc9ce98edf231f4d683fd14f7270629bf8458c628d6a2620ded4bb34f3cb9"
+    },
+    "downloads": -1,
+    "filename": "pyspark-3.5.5.tar.gz",
+    "has_sig": false,
+    "md5_digest": "9fd2728936d165398a0c8076f1a33bd9",
+    "packagetype": "sdist",
+    "python_version": "source",
+    "requires_python": ">=3.8",
+    "size": 317214975,
+    "upload_time": "2025-02-27T09:16:31",
+    "upload_time_iso_8601": "2025-02-27T09:16:31.750363Z",
+    "url": "https://files.pythonhosted.org/packages/5f/8f/b616ef710932ccdbabd8511e08890a677482ab2967b7cf276c09a02bc64c/pyspark-3.5.5.tar.gz",
+    "yanked": false,
+    "yanked_reason": null
+  }
+}

@@ -1,0 +1,65 @@
+APP_PLAN=schedules/pair_matched_202_3.txt sha256=ef32cc7e1f7fc96c03eb319bacba014037c57b1f6e95afd336b3970badbb14b0
+BEGIN Configuration File: configs/pair_matched_202_3_torus.conf
+topology = torus;
+k = 8;
+n = 2;
+routing_function = min_adapt;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.506076994652;
+
+seed = 202;
+
+END Configuration File: configs/pair_matched_202_3_torus.conf
+APP_COUNTS 388710 388710 388710 274635 291346 1054907103 107300 25286
+Draining remaining packets ...
+Time taken is 25290 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 3805.89 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 18138 (1 samples)
+Network latency average = 452.257 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 14608 (1 samples)
+Flit latency average = 552.378 (1 samples)
+	minimum = 11 (1 samples)
+	maximum = 18098 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -1.61146 (1 samples)
+	minimum = -1.47418 (1 samples)
+	maximum = -1.86904 (1 samples)
+Accepted packet rate average = -1.67655 (1 samples)
+	minimum = -0.696101 (1 samples)
+	maximum = -3.21326 (1 samples)
+Injected flit rate average = -1.61146 (1 samples)
+	minimum = -1.47418 (1 samples)
+	maximum = -1.86904 (1 samples)
+Accepted flit rate average = -1.67655 (1 samples)
+	minimum = -0.696101 (1 samples)
+	maximum = -3.21326 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 5.05941 (1 samples)
+Total run time 15.1391
+
+EXIT_CODE=255

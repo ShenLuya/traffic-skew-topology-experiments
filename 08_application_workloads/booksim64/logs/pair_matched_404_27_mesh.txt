@@ -1,0 +1,65 @@
+APP_PLAN=schedules/pair_matched_404_27.txt sha256=ffba7dd4b401b16fdc31b36174f86776db301041b5902f6071891da34f97f850
+BEGIN Configuration File: configs/pair_matched_404_27_mesh.conf
+topology = mesh;
+k = 8;
+n = 2;
+routing_function = dor;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.506076994652;
+
+seed = 404;
+
+END Configuration File: configs/pair_matched_404_27_mesh.conf
+APP_COUNTS 388772 388772 388772 285684 291625 843704597 102956 24822
+Draining remaining packets ...
+Time taken is 24826 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 2893.28 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 13927 (1 samples)
+Network latency average = 1070.91 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 12791 (1 samples)
+Flit latency average = 1100.68 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 12828 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -1.51861 (1 samples)
+	minimum = -1.4855 (1 samples)
+	maximum = -1.68244 (1 samples)
+Accepted packet rate average = -1.62102 (1 samples)
+	minimum = -0.656781 (1 samples)
+	maximum = -3.22959 (1 samples)
+Injected flit rate average = -1.51861 (1 samples)
+	minimum = -1.4855 (1 samples)
+	maximum = -1.68244 (1 samples)
+Accepted flit rate average = -1.62102 (1 samples)
+	minimum = -0.656781 (1 samples)
+	maximum = -3.22959 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 6.25835 (1 samples)
+Total run time 35.7848
+
+EXIT_CODE=255

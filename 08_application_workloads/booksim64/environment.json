@@ -1,0 +1,8 @@
+{
+  "os": "Linux-4.4.0-26100-Microsoft-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+  "binary": "2a5214162e35292ec5116ef93f1b97729d8ba5e4e6e0d1278d7af810c373c441",
+  "source": "../../06_sensitivity_experiments/hotspot_percentage_sensitivity_completed_20261125/02_booksim2_reproduction_environment/src",
+  "trafficmanager_original": "765fab54ab95f1c47956e632b14e5e31c6d13ae3a902677392a940ea9ff4b301"
+}

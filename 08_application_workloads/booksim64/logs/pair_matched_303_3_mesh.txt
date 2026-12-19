@@ -1,0 +1,65 @@
+APP_PLAN=schedules/pair_matched_303_3.txt sha256=4dfabc515a170e6693df06091f5c57322c11eab9c3d94ac9560ddc48b2a76284
+BEGIN Configuration File: configs/pair_matched_303_3_mesh.conf
+topology = mesh;
+k = 8;
+n = 2;
+routing_function = dor;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.506076994652;
+
+seed = 303;
+
+END Configuration File: configs/pair_matched_303_3_mesh.conf
+APP_COUNTS 388372 388372 388372 262139 291429 1173534239 125917 26378
+Draining remaining packets ...
+Time taken is 26382 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 4026.89 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 15299 (1 samples)
+Network latency average = 1299 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 13697 (1 samples)
+Flit latency average = 1337.39 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 13697 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -1.51874 (1 samples)
+	minimum = -1.47817 (1 samples)
+	maximum = -1.65878 (1 samples)
+Accepted packet rate average = -1.62106 (1 samples)
+	minimum = -0.673109 (1 samples)
+	maximum = -3.14995 (1 samples)
+Injected flit rate average = -1.51874 (1 samples)
+	minimum = -1.47817 (1 samples)
+	maximum = -1.65878 (1 samples)
+Accepted flit rate average = -1.62106 (1 samples)
+	minimum = -0.673109 (1 samples)
+	maximum = -3.14995 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 6.28612 (1 samples)
+Total run time 38.4461
+
+EXIT_CODE=255

@@ -1,0 +1,65 @@
+APP_PLAN=schedules/dropoff_matched_101_27.txt sha256=6503e943ef00d30393222cf4f8c1b4748d7d71249d27b777dc5996268e6ac831
+BEGIN Configuration File: configs/dropoff_matched_101_27_mesh.conf
+topology = mesh;
+k = 8;
+n = 2;
+routing_function = dor;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.236600768936;
+
+seed = 101;
+
+END Configuration File: configs/dropoff_matched_101_27_mesh.conf
+APP_COUNTS 182092 182092 182092 172995 136467 51534832 9097 15135
+Draining remaining packets ...
+Time taken is 15139 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 377.636 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 7405 (1 samples)
+Network latency average = 312.179 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 7405 (1 samples)
+Flit latency average = 314.136 (1 samples)
+	minimum = 10 (1 samples)
+	maximum = 7405 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -0.710529 (1 samples)
+	minimum = -0.677108 (1 samples)
+	maximum = -0.737421 (1 samples)
+Accepted packet rate average = -0.717438 (1 samples)
+	minimum = -0.044985 (1 samples)
+	maximum = -3.00033 (1 samples)
+Injected flit rate average = -0.710529 (1 samples)
+	minimum = -0.677108 (1 samples)
+	maximum = -0.737421 (1 samples)
+Accepted flit rate average = -0.717438 (1 samples)
+	minimum = -0.044985 (1 samples)
+	maximum = -3.00033 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 6.31144 (1 samples)
+Total run time 9.42971
+
+EXIT_CODE=255

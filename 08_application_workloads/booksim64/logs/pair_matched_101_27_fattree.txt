@@ -1,0 +1,71 @@
+APP_PLAN=schedules/pair_matched_101_27.txt sha256=338dd47148cf3ce234197025c49d49f7ae450dd0b1b7e54eb9ca41c0a732ed82
+BEGIN Configuration File: configs/pair_matched_101_27_fattree.conf
+topology = fattree;
+k = 8;
+n = 2;
+routing_function = nca;
+num_vcs = 16;
+vc_buf_size = 16;
+vc_allocator = islip;
+sw_allocator = islip;
+alloc_iters = 2;
+credit_delay = 2;
+routing_delay = 0;
+vc_alloc_delay = 1;
+sw_alloc_delay = 1;
+st_final_delay = 1;
+input_speedup = 1;
+output_speedup = 1;
+internal_speedup = 1.0;
+sim_type = latency;
+warmup_periods = 3;
+sample_period = 1000;
+sim_count = 1;
+packet_size = 1;
+traffic = uniform;
+injection_rate = 0.506076994652;
+
+seed = 101;
+
+END Configuration File: configs/pair_matched_101_27_fattree.conf
+Fat Tree
+ k = 8 levels = 2
+ each switch - total radix =  16
+ # of switches = 16
+ # of channels = 128
+ # of nodes ( size of network ) = 64
+APP_COUNTS 389461 389461 389461 318067 291947 421440074 71394 15572
+Draining remaining packets ...
+Time taken is 15576 cycles
+====== Overall Traffic Statistics ======
+====== Traffic class 0 ======
+Packet latency average = 1443.55 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 6252 (1 samples)
+Network latency average = 735.162 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 5734 (1 samples)
+Flit latency average = 731.967 (1 samples)
+	minimum = 6 (1 samples)
+	maximum = 5734 (1 samples)
+Fragmentation average = 0 (1 samples)
+	minimum = 0 (1 samples)
+	maximum = 0 (1 samples)
+Injected packet rate average = -1.52005 (1 samples)
+	minimum = -1.47551 (1 samples)
+	maximum = -1.66978 (1 samples)
+Accepted packet rate average = -1.54229 (1 samples)
+	minimum = -0.65045 (1 samples)
+	maximum = -3.02899 (1 samples)
+Injected flit rate average = -1.52005 (1 samples)
+	minimum = -1.47551 (1 samples)
+	maximum = -1.66978 (1 samples)
+Accepted flit rate average = -1.54229 (1 samples)
+	minimum = -0.65045 (1 samples)
+	maximum = -3.02899 (1 samples)
+Injected packet size average = 1 (1 samples)
+Accepted packet size average = 1 (1 samples)
+Hops average = 2.7786 (1 samples)
+Total run time 20.6705
+
+EXIT_CODE=255

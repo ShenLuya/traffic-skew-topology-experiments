@@ -1,4 +1,4 @@
-Repository directory guide (updated 2026-11-25)
+Repository directory guide
 
 This submission-oriented copy was prepared from the original experiment archive without overwriting it. The manuscript's matched comparison covers three 64-endpoint topologies simulated in BookSim: Mesh, Torus, and Fat-Tree.
 
@@ -15,6 +15,14 @@ Directory scope:
 - 05_supplementary_hotspot_position_experiment_20260915: the five-seed hotspot-position study.
 - 05_run_and_summary_scripts: historical run and summary programs. Read its README before use; the retired mixed BookSim/gem5 plotting program is not part of the paper workflow.
 - 06_sensitivity_experiments: the completed 180-run hotspot-percentage sensitivity and reproducibility batch, plus notes on optional out-of-scope follow-up work.
+- 07_scale_256: matched 256-endpoint main and position comparisons.
+- 08_application_workloads: NYC yellow taxi data, grouped by processing stage.
+  - spark: measurement scripts, data provenance, task totals and partition shares.
+  - inputs: nine 64-by-64 matrices of counts and compressed bytes.
+  - booksim64: simulated placements, paired results, plots and reproduction scripts.
+    - configs and logs: 270 application runs and three baseline controls.
+- 09_sensitivity_256: hotspot probability sweep at 256 endpoints.
+- 10_hdfs_v3: paired simulations from HDFS read patterns.
 - paper_reproduction: canonical paper-facing data, verification code, and regenerated figures.
 
 Important boundaries:
