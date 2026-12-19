@@ -10,8 +10,6 @@ python paper_reproduction/redraw_figures.py
 
 ## Safety and status
 
-- `generate_main_figures.py` is retired and exits immediately. It mixed
-  BookSim and gem5 results measured under incompatible setups.
 - `generate_final_booksim_figures.py` is a legacy plotter that includes the
   unequal-size 72-endpoint Dragonfly supplement. It is not used by the current
   three-topology manuscript.
@@ -26,4 +24,4 @@ python paper_reproduction/redraw_figures.py
   called by the paper reproduction package.
 
 The current paper-facing Python dependencies are listed only in the root
-`requirements.txt`. No gem5 result is used in the paper figures.
+`requirements.txt`.

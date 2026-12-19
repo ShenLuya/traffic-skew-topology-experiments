@@ -90,7 +90,6 @@ bound and is reported as an overloaded stress condition.
 | `02_booksim_main_experiments/02_fat_tree_64_endpoints_5_seeds/` | Fat-Tree configurations and logs; the paper uses the 70 runs at its seven matched rates |
 | `02_booksim_main_experiments/03_dragonfly_72_endpoints_5_seeds/` | Unequal-size supplementary work, not part of the manuscript's matched three-topology comparison |
 | `05_supplementary_hotspot_position_experiment_20260915/` | Five-seed hotspot-position study and archived `hotspot_mix` source files |
-| `03_gem5_audit_experiments_not_for_main_comparison/` | Legacy system-level audit data; explicitly excluded from the paper comparison |
 | `05_run_and_summary_scripts/` | Historical collection/plotting scripts; read its README before use |
 | `06_sensitivity_experiments/hotspot_percentage_sensitivity_completed_20261125/` | Completed 180-run hotspot-share sweep, raw logs, configurations, analysis scripts, figure, and isolated BookSim2 environment |
 
@@ -130,10 +129,8 @@ exit-code sidecars are retained inside the sensitivity package.
 
 ## Legacy data boundary
 
-The Dragonfly and gem5 folders are retained for audit history. They are not
-combined with the 64-endpoint BookSim comparison. In particular,
-`05_run_and_summary_scripts/generate_main_figures.py` is a retired script that mixed
-BookSim and gem5 results and must not be used for the manuscript.
+The 72-endpoint BookSim Dragonfly results are archived separately from the
+matched 64-endpoint Mesh, Torus, and Fat-Tree comparison.
 
 ## Citation and license
 

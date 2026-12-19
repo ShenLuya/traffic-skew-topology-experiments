@@ -31,4 +31,4 @@ but are not used. `position_raw_runs.csv` contains the 90 new node-3/node-27
 position-study attempts. The node-0 baseline is selected from the main data
 files using the same five seeds: 101, 202, 303, 404, and 505.
 
-No Dragonfly or gem5 data enter this package.
+This package uses only BookSim Mesh, Torus, and Fat-Tree data.

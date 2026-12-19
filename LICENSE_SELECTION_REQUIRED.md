@@ -11,8 +11,7 @@ Before making an archival release, the author should confirm that she has the
 right to license every included component, especially:
 
 - modified BookSim source files;
-- copied or derived third-party code;
-- gem5-related code backups; and
+- copied or derived third-party code; and
 - data or figures subject to co-author or institutional policies.
 
 It may be appropriate to use separate licenses for code and research data, but
